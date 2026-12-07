@@ -1,7 +1,8 @@
 <script setup>
-import HelloWorld from './components/HelloWorld.vue'
+import Header from './components/Header.vue';
 </script>
 
 <template>
-  <HelloWorld />
+  <Header />
+  <router-view /> <!-- vue-router에서 설정한 컴포넌트를 출력하는 위치 -->
 </template>
