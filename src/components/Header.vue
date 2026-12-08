@@ -1,13 +1,33 @@
 <script setup>
+import { RouterLink, useRouter } from 'vue-router';
 
+// 현재 Vue 앱에 등록된 라우터 인스턴스를 가져옴
+const router = useRouter();
+
+// 로그인 화면으로 이동하는 함수를 정의
+const redirectLogin = () => {
+  // 기존 URL을 히스토리 스택에 추가하고 해당 URL로 이동
+  // router.push(): 전달한 경로와 일치하는 라우트를 찾아 해당 화면으로 이동
+  // 이동 기록이 남아 브라우저의 뒤로 가기로 이전 페이지에 돌아갈 수 있음
+  router.push('/login');
+}
+
+const redirectSignUp = () => {
+  router.push('/sign-up');
+}
 </script>
 
 <template>
     <header class="header">
-      <a class="logo" href="/">Meerkatgram</a>
+      <RouterLink class="logo" to="/">Meerkatgram</RouterLink>
       <div class="header-actions">
-        <button class="btn btn-small btn-outline">로그인</button>
-        <button class="btn btn-small">회원가입</button>
+        <button class="btn btn-small btn-outline"
+        @click="redirectLogin()"
+        >로그인</button>
+
+        <button class="btn btn-small"
+        @click="redirectSignUp()"
+        >회원가입</button>
       </div>
     </header>
 </template>
