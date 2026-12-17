@@ -3,6 +3,7 @@ import PostIndex from "../pages/posts/PostIndex.vue";
 import CustomError from "../pages/errors/CustomError.vue";
 import SignUp from "../pages/users/SignUp.vue";
 import Login from "../pages/auth/Login.vue";
+import PostShow from "../pages/posts/PostShow.vue";
 
 const routes= [
   {
@@ -31,6 +32,13 @@ const routes= [
     path: '/posts', // 라우팅 경로 설정
     component: PostIndex, // 해당 경로로 이동할 때 렌더링 할 컴포넌트 지정
   },
+  {
+    path: '/posts/:id',
+    component: PostShow,
+  },
+  // ------------
+  // 에러 관련💜
+  // ------------
   {
     path: '/errors',
     component: CustomError,
