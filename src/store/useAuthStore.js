@@ -1,5 +1,6 @@
 import { defineStore } from "pinia";
 import { ref } from "vue";
+import myAxios from "../api/myAxios";
 
 // defineStore: Pinia에서 스토어를 정의하고, 그 스토어를 사용할 수 있는 함수를 만들어 주는 함수
 export const useAuthStore = defineStore('authStore', () => {
@@ -14,6 +15,11 @@ export const useAuthStore = defineStore('authStore', () => {
 
   // 로그인한 사용자의 정보 저장: 초기에는 사용자 정보가 없으므로 null (Object)
   const userInfo = ref(null);
+
+  // 토큰 재발급 시도 여부 플래그: 화면을 불러온 후 토큰 재발급을 한 번이라도 시도했는지 기록하는 값
+  // false: 아직 재발급을 시도하지 않음
+  // true: 재발급을 한 번 이상 시도함
+  const isReissued = ref(false);
 
   // 2. Getters: State를 기반으로 계산된 파생 데이터
 
@@ -38,17 +44,33 @@ export const useAuthStore = defineStore('authStore', () => {
     isLoggedIn.value = true;
   }
 
+  const reissue = async () => {
+    try{
+      const response = await myAxios.post('/api/auth/reissue-token');
+      accessToken.value = response.data.payload.accessToken;
+      userInfo.value = response.data.payload.user;
+      isLoggedIn.value = true;
+    } catch(error) {
+      console.error(error);
+    } finally {
+      // isReissued: 토큰 재발급 요청의 성공·실패와 관계없이, 요청을 한 번이라도 시도했는지 기록하는 플래그
+      isReissued.value = true;
+    }
+  }
+
   // 반환을 위한 객체 형태로 return
   return {
     // State
     isLoggedIn,
     accessToken,
     userInfo,
+    isReissued,
 
     // Getters
 
     // Actions
     clearAuthStore,
     setAuthState,
+    reissue,
   }
 });

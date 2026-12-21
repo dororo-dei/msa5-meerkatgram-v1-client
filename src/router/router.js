@@ -74,13 +74,19 @@ const router = createRouter({
 // 네비게이션 가드: Vue Router에서 각 네비게이션들에 특정 로직을 실행하고 싶을 때
 // .beforeEach란? 해당 path의 탐색 후 일치하는 걸 찾은 후 컴포넌트로 이동하기 전 .beforeEach의 ()파라미터의 처리를 실행
 // : 페이지 이동이 완료되기 전에 실행하도록 등록되는 메서드
-router.beforeEach((to, from, next) => {
+router.beforeEach(async (to, from, next) => {
   // authStore 가져오기 - scope 의 개념때문에 콜백함수 내부에서 작성
   // 만약 밖에다가 선언한다면 글로벌 영역에 있다면 스토어가 읽혀지기 전이라 접근 자체가 안된다
   const authStore = useAuthStore();
 
+  // AccessToken(인증)이 없을 때 && 토큰 재발급 시도를 한번도 하지 않았을 때 -> 토큰 재발급 요청 시도
+  if(!authStore.isLoggedIn && !authStore.isReissued) {
+    await authStore.reissue();
+  }
+
   // 인증이 필요한 페이지인데, 로그인이 안된 경우 -> 로그인 페이지로 이동
   if(to.meta.requiresAuth && !authStore.isLoggedIn) {
+    // 토큰 재발급 처리가 실패해도 오류처리를 하지않고, 비로그인 상태로 후속 처리 진행
     return next({ path: '/login' });
   }
 
