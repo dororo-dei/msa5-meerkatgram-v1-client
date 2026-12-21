@@ -14,4 +14,6 @@ const myAxios = axios.create({
   withCredentials: true,
 });
 
+// TODO: 인터셉터 처리 22일에 진행
+
 export default myAxios;
