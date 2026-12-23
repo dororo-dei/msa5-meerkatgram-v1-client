@@ -258,6 +258,16 @@ img {
   background: var(--color-surface);
 }
 
+.avatar-lg {
+  width: 96px;
+  height: 96px;
+}
+
+.profile-preview {
+  display: flex;
+  justify-content: center;
+}
+
 /* ---------- 데스크톱(화면 폭 768px 이상) ---------- */
 @media (min-width: 768px) {
   .page {
